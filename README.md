@@ -10,16 +10,18 @@ Each scenario spins up an in-memory database pre-loaded with realistic fake data
 bun install
 ```
 
-List all available scenarios:
+List all available scenarios and exercises:
 
 ```sh
-bun play
+bun src/index.ts
 ```
 
-Pick one and start practicing:
+## Playground Mode
+
+Pick a scenario and start practicing freely:
 
 ```sh
-bun play ecommerce
+bun src/index.ts ecommerce
 ```
 
 This does three things:
@@ -29,8 +31,6 @@ This does three things:
 3. Watches that file — every time you save, all queries are re-executed and results are printed to the terminal
 
 Open `playground.sql` in your editor, write some SQL, save, and check the terminal. That's it.
-
-## Workflow
 
 ```
  ┌─────────────────────┐       ┌──────────────────┐
@@ -49,6 +49,65 @@ Open `playground.sql` in your editor, write some SQL, save, and check the termin
 - Errors are shown inline — fix the query, save again
 - The database resets every time you restart the process, so you can't break anything
 
+## Exercise Mode
+
+Pick an exercise and solve it:
+
+```sh
+bun src/index.ts exercices/001-nombre-commandes-par-client.sql
+```
+
+This does three things:
+
+1. Reads the exercise file and detects which scenario to load automatically
+2. Seeds the database — you never need to specify the scenario yourself
+3. Watches the exercise file — every save re-executes your query and prints results
+
+Each exercise file is a `.sql` file that contains the problem statement, a hint (for harder ones), and the expected output format — all as SQL comments. You write your query at the bottom of the file, below the `✏️` marker.
+
+```
+ ┌──────────────────────────────┐       ┌──────────────────────┐
+ │  exercices/001-....sql        │       │    Terminal           │
+ │                               │       │                       │
+ │  -- 🎯 Exercice : ...        │       │  ╔════════════════╗   │
+ │  -- 📊 Scénario : ecommerce  │       │  ║ 🎯 Titre       ║   │
+ │  -- ...                       │       │  ║ 📎 scenario.ts  ║   │
+ │  -- ✏️ Écris ta requête :    │       │  ╚════════════════╝   │
+ │                               │ save  │                       │
+ │  SELECT ...                   │──────▶│  📊 Tables: ...       │
+ │  FROM customers c             │       │  📤 Résultat :        │
+ │  JOIN orders o ON ...         │       │  ┌──┬──────┬───┐      │
+ │                               │       │  │id│ name │...│      │
+ └──────────────────────────────┘       └──┴──┴──────┴───┘──────┘
+```
+
+### Available exercises
+
+There are **20 exercises** covering a range of difficulties:
+
+| # | Exercise | Scenario | Difficulty |
+|---|----------|----------|------------|
+| 001 | Nombre de commandes par client | `ecommerce` | ⭐ |
+| 002 | Top 5 des aéroports au départ | `airline` | ⭐⭐ |
+| 003 | Livres jamais empruntés | `library` | ⭐⭐ |
+| 004 | Artistes les plus écoutés | `music-streaming` | ⭐⭐ |
+| 005 | Solde total par type de compte | `banking` | ⭐ |
+| 006 | Classement des équipes | `sports-league` | ⭐⭐⭐ |
+| 007 | Plat le plus commandé par catégorie | `restaurant-orders` | ⭐⭐⭐ |
+| 008 | Utilisateurs avec le plus d'amis | `social-network` | ⭐⭐ |
+| 009 | Bugs ouverts depuis plus de 30 jours | `bug-tracker` | ⭐⭐ |
+| 010 | Variation journalière moyenne par action | `stock-market` | ⭐⭐⭐ |
+| 011 | Véhicules sans maintenance | `fleet-management` | ⭐⭐ |
+| 012 | Revenu Mensuel Récurrent (MRR) | `saas-billing` | ⭐⭐⭐⭐ |
+| 013 | Taux de complétion par cours | `online-courses` | ⭐⭐⭐ |
+| 014 | Candidat gagnant par région | `election-results` | ⭐⭐⭐ |
+| 015 | Prix moyen au m² par ville | `real-estate` | ⭐⭐ |
+| 016 | Clients avec plus de 2 sinistres | `insurance` | ⭐⭐ |
+| 017 | Produits sous le seuil de stock | `warehouse` | ⭐ |
+| 018 | Offres par entreprise avec salaire moyen | `job-board` | ⭐⭐⭐ |
+| 019 | Streak de jours consécutifs d'activité | `fitness-tracker` | ⭐⭐⭐⭐⭐ |
+| 020 | Patients actuellement hospitalisés | `hospital-management` | ⭐ |
+
 ## Scenarios
 
 Each scenario is a self-contained dataset designed to practice specific SQL concepts. The schemas are small enough to understand quickly, but rich enough to write interesting queries.
@@ -57,71 +116,71 @@ There are **28 scenarios** organized by theme:
 
 ### 🏪 Business & Commerce
 
-| Scenario | Theme | Tables | Skills |
-|----------|-------|--------|--------|
-| `ecommerce` | Online store | categories, products, customers, orders, order_items | Multi-table JOINs, aggregation, revenue calculations |
-| `restaurant-orders` | Food delivery | restaurants, menu_items, customers, orders, order_items, reviews | Weighted averages, HAVING, time-series grouping |
-| `bookstore` | Book sales | publishers, authors, books, customers, orders, order_items, reviews, wishlists | Bestsellers, wishlist-to-purchase conversion, revenue by publisher |
-| `real-estate` | Property market | agents, clients, properties, visits, offers, contracts | Price per sqm, offer vs. listing price, commission rankings |
+| Scenario | Theme | Tables |
+|----------|-------|--------|
+| `ecommerce` | Online store | categories, products, customers, orders, order_items |
+| `restaurant-orders` | Food delivery | restaurants, menu_items, customers, orders, order_items, reviews |
+| `bookstore` | Book sales | publishers, authors, books, customers, orders, order_items, reviews, wishlists |
+| `real-estate` | Property market | agents, clients, properties, visits, offers, contracts |
 
 ### 💰 Finance & Insurance
 
-| Scenario | Theme | Tables | Skills |
-|----------|-------|--------|--------|
-| `banking` | Bank accounts | branches, customers, accounts, transactions, transfers | Running totals (window functions), balance calculations, date filtering |
-| `insurance` | Policies & claims | agents, customers, policies, claims, reimbursements | Approval rates, risk analysis (claims vs. premiums), date ranges |
-| `saas-billing` | Subscriptions | plans, customers, subscriptions, invoices, payments, plan_changes | MRR calculation, churn rate, upgrade/downgrade analysis |
-| `stock-market` | Trading | stocks, daily_prices, investors, portfolios, trades | LAG for daily change, moving averages, P&L calculations |
+| Scenario | Theme | Tables |
+|----------|-------|--------|
+| `banking` | Bank accounts | branches, customers, accounts, transactions, transfers |
+| `insurance` | Policies & claims | agents, customers, policies, claims, reimbursements |
+| `saas-billing` | Subscriptions | plans, customers, subscriptions, invoices, payments, plan_changes |
+| `stock-market` | Trading | stocks, daily_prices, investors, portfolios, trades |
 
 ### 👥 People & Organizations
 
-| Scenario | Theme | Tables | Skills |
-|----------|-------|--------|--------|
-| `employees` | Company HR | departments, employees, salary_history | Self-joins (manager hierarchy), subqueries, window functions |
-| `school-grades` | University | teachers, subjects, students, classes, enrollments, grades | Deep JOIN chains, percentage calculations, RANK/DENSE_RANK |
-| `hospital-management` | Hospital | departments, doctors, patients, admissions, prescriptions | NULL filtering (active patients), CASE expressions, date ranges |
-| `job-board` | Recruitment | companies, jobs, candidates, applications, interviews | Pipeline conversion rates, time-to-hire, salary range analysis |
+| Scenario | Theme | Tables |
+|----------|-------|--------|
+| `employees` | Company HR | departments, employees, salary_history |
+| `school-grades` | University | teachers, subjects, students, classes, enrollments, grades |
+| `hospital-management` | Hospital | departments, doctors, patients, admissions, prescriptions |
+| `job-board` | Recruitment | companies, jobs, candidates, applications, interviews |
 
 ### 🌐 Tech & Digital
 
-| Scenario | Theme | Tables | Skills |
-|----------|-------|--------|--------|
-| `social-network` | Social platform | users, posts, comments, likes, friendships | Many-to-many, self-joins (mutual friends), recursive CTEs |
-| `chat-app` | Messaging | users, conversations, conversation_members, messages, reactions, read_receipts | Unread counts, composite keys, message frequency by hour |
-| `bug-tracker` | Issue tracking | users, projects, sprints, labels, tickets, ticket_labels, comments | Sprint velocity, resolution times, label co-occurrence |
-| `analytics` | Web analytics | pages, users, sessions, pageviews, events | Bounce rate, funnel analysis, UTM attribution, retention |
-| `online-courses` | E-learning | instructors, courses, modules, lessons, students, enrollments, lesson_progress, certificates | Completion rates, drop-off analysis, deep JOIN chains |
+| Scenario | Theme | Tables |
+|----------|-------|--------|
+| `social-network` | Social platform | users, posts, comments, likes, friendships |
+| `chat-app` | Messaging | users, conversations, conversation_members, messages, reactions, read_receipts |
+| `bug-tracker` | Issue tracking | users, projects, sprints, labels, tickets, ticket_labels, comments |
+| `analytics` | Web analytics | pages, users, sessions, pageviews, events |
+| `online-courses` | E-learning | instructors, courses, modules, lessons, students, enrollments, lesson_progress, certificates |
 
 ### 🎭 Entertainment & Culture
 
-| Scenario | Theme | Tables | Skills |
-|----------|-------|--------|--------|
-| `library` | Municipal library | authors, books, members, loans | NULL handling (unreturned books), date arithmetic, GROUP BY |
-| `movie-database` | Film database | directors, genres, movies, actors, castings, reviews | N:N relationships, aggregates across joins, budget vs. revenue |
-| `music-streaming` | Music platform | artists, albums, tracks, users, playlists, playlist_tracks, listening_history | Top artists by streams, skip rates, genre preferences |
-| `sports-league` | Football league | teams, players, seasons, matches, goals, cards | League standings (points system), top scorers, head-to-head |
+| Scenario | Theme | Tables |
+|----------|-------|--------|
+| `library` | Municipal library | authors, books, members, loans |
+| `movie-database` | Film database | directors, genres, movies, actors, castings, reviews |
+| `music-streaming` | Music platform | artists, albums, tracks, users, playlists, playlist_tracks, listening_history |
+| `sports-league` | Football league | teams, players, seasons, matches, goals, cards |
 
 ### 🚚 Logistics & Operations
 
-| Scenario | Theme | Tables | Skills |
-|----------|-------|--------|--------|
-| `warehouse` | Inventory | warehouses, suppliers, products, locations, inventory, stock_movements, purchase_orders | Stock levels, low-stock alerts, inventory valuation |
-| `airline` | Air travel | airports, aircraft, flights, passengers, bookings | On-time performance, load factor, revenue per route |
-| `fleet-management` | Vehicle fleet | vehicles, drivers, trips, fuel_logs, maintenance | Cost per km, fuel efficiency, maintenance scheduling |
-| `city-transport` | Public transit | lines, stops, line_stops, schedules, passages, incidents | Average delays, punctuality rate, incident impact |
+| Scenario | Theme | Tables |
+|----------|-------|--------|
+| `warehouse` | Inventory | warehouses, suppliers, products, locations, inventory, stock_movements, purchase_orders |
+| `airline` | Air travel | airports, aircraft, flights, passengers, bookings |
+| `fleet-management` | Vehicle fleet | vehicles, drivers, trips, fuel_logs, maintenance |
+| `city-transport` | Public transit | lines, stops, line_stops, schedules, passages, incidents |
 
 ### 🏥 Health & Wellness
 
-| Scenario | Theme | Tables | Skills |
-|----------|-------|--------|--------|
-| `veterinary-clinic` | Vet practice | owners, animals, veterinarians, appointments, vaccinations, treatments | Vaccination schedules, species distribution, revenue per vet |
-| `fitness-tracker` | Workout tracking | users, activity_types, workouts, goals, body_metrics | Streaks, LAG for progress tracking, goal achievement rates |
+| Scenario | Theme | Tables |
+|----------|-------|--------|
+| `veterinary-clinic` | Vet practice | owners, animals, veterinarians, appointments, vaccinations, treatments |
+| `fitness-tracker` | Workout tracking | users, activity_types, workouts, goals, body_metrics |
 
 ### 🏛️ Public & Government
 
-| Scenario | Theme | Tables | Skills |
-|----------|-------|--------|--------|
-| `election-results` | Elections | regions, polling_stations, parties, candidates, elections, results | Voter turnout, vote share, swing between rounds, regional analysis |
+| Scenario | Theme | Tables |
+|----------|-------|--------|
+| `election-results` | Elections | regions, polling_stations, parties, candidates, elections, results |
 
 ### Finding the schema
 
@@ -130,7 +189,6 @@ Each scenario file in `src/scenarios/` starts with a detailed block comment desc
 - The full schema (tables, columns, foreign keys)
 - How the tables relate to each other
 - What NULL values mean in context
-- Practice goals and example queries to try
 
 Read the comment at the top of the scenario file before you start writing queries — it's your cheat sheet.
 
@@ -146,6 +204,7 @@ Not sure where to start? Here's a rough progression:
 - Basic `JOIN` (two tables)
 
 **Good starting scenarios:** `ecommerce`, `library`, `bookstore`
+**Good starting exercises:** 001, 005, 017, 020
 
 ### Intermediate
 
@@ -157,6 +216,7 @@ Not sure where to start? Here's a rough progression:
 - `NULL` handling (`IS NULL`, `COALESCE`)
 
 **Good scenarios:** `hospital-management`, `restaurant-orders`, `movie-database`, `veterinary-clinic`, `warehouse`
+**Good exercises:** 002, 003, 004, 008, 009, 011, 015, 016
 
 ### Advanced
 
@@ -167,6 +227,7 @@ Not sure where to start? Here's a rough progression:
 - Complex aggregations across multiple JOIN paths
 
 **Good scenarios:** `employees`, `school-grades`, `social-network`, `stock-market`, `analytics`, `sports-league`
+**Good exercises:** 006, 007, 010, 012, 013, 014, 018, 019
 
 ## Tips
 

@@ -1,4 +1,3 @@
-
 # SQL Playground
 
 Default to using Bun instead of Node.js.
@@ -33,80 +32,6 @@ test("hello world", () => {
 });
 ```
 
-## Frontend
-
-Use HTML imports with `Bun.serve()`. Don't use `vite`. HTML imports fully support React, CSS, Tailwind.
-
-Server:
-
-```ts#index.ts
-import index from "./index.html"
-
-Bun.serve({
-  routes: {
-    "/": index,
-    "/api/users/:id": {
-      GET: (req) => {
-        return new Response(JSON.stringify({ id: req.params.id }));
-      },
-    },
-  },
-  // optional websocket support
-  websocket: {
-    open: (ws) => {
-      ws.send("Hello, world!");
-    },
-    message: (ws, message) => {
-      ws.send(message);
-    },
-    close: (ws) => {
-      // handle close
-    }
-  },
-  development: {
-    hmr: true,
-    console: true,
-  }
-})
-```
-
-HTML files can import .tsx, .jsx or .js files directly and Bun's bundler will transpile & bundle automatically. `<link>` tags can point to stylesheets and Bun's CSS bundler will bundle.
-
-```html#index.html
-<html>
-  <body>
-    <h1>Hello, world!</h1>
-    <script type="module" src="./frontend.tsx"></script>
-  </body>
-</html>
-```
-
-With the following `frontend.tsx`:
-
-```tsx#frontend.tsx
-import React from "react";
-import { createRoot } from "react-dom/client";
-
-// import .css files directly and it works
-import './index.css';
-
-const root = createRoot(document.body);
-
-export default function Frontend() {
-  return <h1>Hello, world!</h1>;
-}
-
-root.render(<Frontend />);
-```
-
-Then, run index.ts
-
-```sh
-bun --hot ./index.ts
-```
-
-For more information, read the Bun API docs in `node_modules/bun-types/docs/**.mdx`.
-
 ## SQL Playground
 
 ### Architecture
@@ -124,7 +49,7 @@ src/
 ├── utils/
 │   ├── display.ts           # ANSI colors, separator, printTableList
 │   ├── sql.ts               # parseStatements, isReadQuery, executeStatements
-│   └── exercise-parser.ts   # parseExerciseMeta, extractUserQuery, listExercises, print helpers
+│   └── exercise-parser.ts   # parseExerciseMeta, extractUserQuery, listExercises, printExerciseHeader
 ├── scenarios/
 │   ├── index.ts             # Registry (register, getScenario, listScenarios)
 │   ├── ecommerce.ts         # class EcommerceScenario extends Scenario
@@ -144,7 +69,12 @@ A scenario contains a **`DatabaseAdapter`** — the common interface for all DB 
 - It exposes the adapter via `getAdapter()`
 - It cleans up in `dispose()` (delegates to the adapter)
 
-`src/index.ts` is the **single entry point** for both playground and exercise modes. It detects the mode from the CLI argument: if it ends with `.sql` it's an exercise, otherwise it's a scenario name for the playground. It loads the scenario by name, calls `setup()`, gets the `DatabaseAdapter`, and runs user queries through the adapter interface. It never touches engine-specific APIs (`bun:sqlite`, `Bun.SQL`, etc.).
+`src/index.ts` is the **single entry point** for both modes. It detects the mode from the CLI argument:
+- Argument ends with `.sql` → exercise mode (auto-loads the scenario from the exercise file metadata)
+- Argument is a scenario name → playground mode (watches `playground.sql`)
+- No argument → prints the list of scenarios and exercises
+
+It never touches engine-specific APIs (`bun:sqlite`, `Bun.SQL`, etc.) — everything goes through the `DatabaseAdapter` interface.
 
 ### Adapters
 
@@ -154,9 +84,9 @@ A scenario contains a **`DatabaseAdapter`** — the common interface for all DB 
 
 ### How it works
 
-**Playground mode** — `src/index.ts` loads a scenario, calls `setup()` to initialize the adapter & seed the DB, then reads and executes `playground.sql` through the `DatabaseAdapter` interface. The process watches `playground.sql` with `fs.watch` — every save re-executes all queries instantly (no restart needed, DB stays in memory). `playground.sql` is gitignored and gets auto-created on first run.
+**Playground mode** — `src/index.ts` loads a scenario by name, calls `setup()` to initialize the adapter & seed the DB, then reads and executes `playground.sql` through the `DatabaseAdapter` interface. The process watches `playground.sql` with `fs.watch` — every save re-executes all queries instantly (no restart needed, DB stays in memory). `playground.sql` is gitignored and gets auto-created on first run.
 
-**Exercise mode** — When the argument ends with `.sql`, `src/index.ts` parses the exercise file metadata (`-- 📊 Scénario :`) to auto-load the matching scenario, then watches the exercise file for changes. The user writes their SQL below the `✏️` marker.
+**Exercise mode** — When the argument ends with `.sql`, `src/index.ts` parses the exercise file metadata (`-- 📊 Scénario :`) to auto-load the matching scenario, then watches the exercise file for changes. The user writes their SQL below the `✏️` marker. The terminal shows a compact header (title + clickable link to the scenario file) and the tables — the énoncé, aide, and output attendu are only in the `.sql` file itself, not duplicated in the terminal.
 
 Each scenario is in `src/scenarios/<name>.ts`. The block comment `/* */` at the top describes the dataset introduction, the schema, and the relations.
 
@@ -174,10 +104,9 @@ The user never needs to specify which scenario to load — the runner reads it f
 ### Running
 
 ```sh
-bun src/index.ts ecommerce                                     # playground mode — watches playground.sql
-bun src/index.ts                                               # list scenarios + exercises
-bun run exercice exercices/001-nombre-commandes-par-client.sql  # exercise mode
-bun run play ecommerce                                         # playground mode (via script)
+bun src/index.ts                                                # list scenarios + exercises
+bun src/index.ts ecommerce                                      # playground mode — watches playground.sql
+bun src/index.ts exercices/001-nombre-commandes-par-client.sql  # exercise mode — auto-loads scenario
 ```
 
 ## Skills
@@ -251,7 +180,7 @@ register(new MyScenario());
 ### Adding a new exercise
 
 1. Create a new file `exercices/NNN-slug.sql` where `NNN` is the next number (zero-padded to 3 digits) and `slug` is a short kebab-case description.
-2. Follow the **exact** template below — all text in French:
+2. Follow the **exact** template below — all text in French.
 3. The `📊 Scénario` value must match an existing scenario name exactly.
 4. Difficulty goes from ⭐ (1/5) to ⭐⭐⭐⭐⭐ (5/5).
 5. The `## Aide` section is optional — include it only for ⭐⭐⭐+ exercises. Give a hint, **never** the solution.
@@ -293,7 +222,7 @@ Template:
 
 Run an exercise:
 ```sh
-bun run exercice exercices/NNN-my-exercise.sql
+bun src/index.ts exercices/NNN-my-exercise.sql
 ```
 
 ### Adding a scenario with a different DB engine

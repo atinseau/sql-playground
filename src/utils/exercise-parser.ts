@@ -163,7 +163,7 @@ export async function listExercises(): Promise<void> {
   }
 
   console.log(
-    `\n${DIM}💡 Usage: bun run exercice exercices/<file>.sql${RESET}\n`,
+    `\n${DIM}💡 Usage: bun src/index.ts exercices/<file>.sql${RESET}\n`,
   );
 }
 
