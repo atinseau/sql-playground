@@ -1,0 +1,23 @@
+-- ============================================
+-- 🎯 Exercice : Top 5 des aéroports au départ
+-- 📊 Scénario : airline
+-- 🔥 Difficulté : ⭐⭐ (2/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve les 5 aéroports ayant le plus grand nombre de vols
+-- au départ. Affiche le code IATA, le nom de l'aéroport,
+-- la ville et le nombre de départs.
+--
+-- ## Output attendu
+--
+-- code | name                          | city      | departures
+-- -----+-------------------------------+-----------+-----------
+-- CDG  | Paris Charles de Gaulle       | Paris     | 12
+-- LHR  | London Heathrow               | London    | 10
+-- ...  | ...                           | ...       | ...
+--
+-- (5 lignes, trié par departures DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

@@ -1,0 +1,23 @@
+-- ============================================
+-- 🎯 Exercice : Véhicules sans maintenance
+-- 📊 Scénario : fleet-management
+-- 🔥 Difficulté : ⭐⭐ (2/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve tous les véhicules qui n'ont jamais eu d'opération de
+-- maintenance. Affiche le numéro de plaque, la marque, le modèle,
+-- l'année et le kilométrage actuel. Trie par kilométrage décroissant.
+--
+-- ## Output attendu
+--
+-- plate_number | make      | model     | year | mileage
+-- -------------+-----------+-----------+------+--------
+-- ABC-1234     | Toyota    | Corolla   | 2021 | 85000
+-- ...          | ...       | ...       | ...  | ...
+--
+-- (nombre variable — véhicules sans aucune entrée dans maintenance,
+--  triés par mileage DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

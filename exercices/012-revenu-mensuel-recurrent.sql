@@ -1,0 +1,40 @@
+-- ============================================
+-- 🎯 Exercice : Revenu Mensuel Récurrent (MRR)
+-- 📊 Scénario : saas-billing
+-- 🔥 Difficulté : ⭐⭐⭐⭐ (4/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Calcule le MRR (Monthly Recurring Revenue) actuel.
+-- Le MRR = la somme des prix mensuels de tous les abonnements actifs.
+--
+-- Pour les abonnements en cycle 'yearly', divise le prix annuel
+-- par 12 pour obtenir l'équivalent mensuel.
+--
+-- Affiche le nom du plan, le nombre d'abonnements actifs sur ce plan,
+-- et le MRR généré par ce plan (arrondi à 2 décimales).
+-- Ajoute une ligne de total en bas si tu peux (optionnel).
+-- Trie par MRR décroissant.
+--
+-- ## Aide
+--
+-- 💡 Joins subscriptions (status = 'active') avec plans.
+--    Pour le prix mensuel :
+--    - billing_cycle = 'monthly' → plans.price_monthly
+--    - billing_cycle = 'yearly'  → plans.price_yearly / 12
+--    Utilise CASE WHEN pour choisir.
+--
+-- ## Output attendu
+--
+-- plan_name   | active_subs | mrr
+-- ------------+-------------+---------
+-- Enterprise  | 5           | 2495.00
+-- Business    | 12          | 1188.00
+-- Starter     | 20          | 990.00
+-- ...         | ...         | ...
+--
+-- (nombre de lignes = nombre de plans ayant des abonnements actifs,
+--  trié par mrr DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

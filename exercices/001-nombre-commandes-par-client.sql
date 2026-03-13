@@ -1,0 +1,23 @@
+-- ============================================
+-- 🎯 Exercice : Nombre de commandes par client
+-- 📊 Scénario : ecommerce
+-- 🔥 Difficulté : ⭐ (1/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Affiche le prénom, le nom et le nombre total de commandes
+-- de chaque client. Trie le résultat par nombre de commandes
+-- décroissant.
+--
+-- ## Output attendu
+--
+-- first_name | last_name | total_orders
+-- -----------+-----------+-------------
+-- John       | Doe       | 7
+-- Jane       | Smith     | 5
+-- ...        | ...       | ...
+--
+-- (40 lignes — un par client, trié par total_orders DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

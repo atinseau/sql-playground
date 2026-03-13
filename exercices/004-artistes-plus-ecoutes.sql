@@ -1,0 +1,23 @@
+-- ============================================
+-- 🎯 Exercice : Artistes les plus écoutés
+-- 📊 Scénario : music-streaming
+-- 🔥 Difficulté : ⭐⭐ (2/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve les 10 artistes les plus écoutés en nombre total
+-- d'écoutes (lignes dans listening_history). Affiche le nom
+-- de l'artiste, son genre musical, et le nombre total d'écoutes.
+-- Trie par nombre d'écoutes décroissant.
+--
+-- ## Output attendu
+--
+-- name            | genre     | total_listens
+-- ----------------+-----------+--------------
+-- The Beatles     | Rock      | 156
+-- ...             | ...       | ...
+--
+-- (10 lignes, trié par total_listens DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

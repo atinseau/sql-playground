@@ -1,0 +1,33 @@
+-- ============================================
+-- 🎯 Exercice : Plat le plus commandé par catégorie
+-- 📊 Scénario : restaurant-orders
+-- 🔥 Difficulté : ⭐⭐⭐ (3/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Pour chaque catégorie de plat (appetizer, main, dessert, drink, side),
+-- trouve le plat qui a été commandé le plus grand nombre de fois
+-- (en sommant les quantités dans order_items).
+-- Affiche la catégorie, le nom du plat et la quantité totale commandée.
+--
+-- En cas d'égalité, prends le plat avec le nom alphabétiquement premier.
+--
+-- ## Aide
+--
+-- 💡 Tu peux utiliser une sous-requête ou une window function
+--    (ROW_NUMBER / RANK) partitionnée par catégorie.
+--
+-- ## Output attendu
+--
+-- category  | item_name         | total_quantity
+-- ----------+-------------------+---------------
+-- appetizer | Bruschetta        | 42
+-- main      | Grilled Salmon    | 38
+-- dessert   | Tiramisu          | 35
+-- drink     | Lemonade          | 29
+-- side      | French Fries      | 27
+--
+-- (5 lignes — une par catégorie)
+--
+-- ✏️ Écris ta requête ci-dessous :

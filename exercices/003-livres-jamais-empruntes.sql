@@ -1,0 +1,27 @@
+-- ============================================
+-- 🎯 Exercice : Livres jamais empruntés
+-- 📊 Scénario : library
+-- 🔥 Difficulté : ⭐⭐ (2/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve tous les livres qui n'ont jamais été empruntés.
+-- Affiche le titre du livre, le prénom et le nom de l'auteur,
+-- et le genre du livre. Trie par titre alphabétique.
+--
+-- ## Aide
+--
+-- 💡 Un livre jamais emprunté n'apparaît dans aucune ligne
+--    de la table loans. Pense à LEFT JOIN ou NOT EXISTS.
+--
+-- ## Output attendu
+--
+-- title              | first_name | last_name | genre
+-- -------------------+------------+-----------+---------
+-- A Certain Book     | Victor     | Hugo      | Fiction
+-- ...                | ...        | ...       | ...
+--
+-- (nombre variable — livres sans aucun emprunt, triés par title ASC)
+--
+-- ✏️ Écris ta requête ci-dessous :

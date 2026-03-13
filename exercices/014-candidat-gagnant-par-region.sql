@@ -1,0 +1,33 @@
+-- ============================================
+-- 🎯 Exercice : Candidat gagnant par région
+-- 📊 Scénario : election-results
+-- 🔥 Difficulté : ⭐⭐⭐ (3/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Pour chaque région et pour le premier tour (round = 1) de la
+-- première élection (election_id = 1), trouve le candidat ayant
+-- obtenu le plus de votes.
+--
+-- Affiche le nom de la région, le prénom et nom du candidat gagnant,
+-- le nom du parti, et le total de votes obtenus dans cette région.
+-- Trie par nom de région alphabétique.
+--
+-- ## Aide
+--
+-- 💡 Tu dois d'abord agréger les votes par région et candidat
+--    (somme des votes de tous les bureaux d'une même région).
+--    Ensuite, pour chaque région, ne garder que le candidat
+--    avec le maximum. Pense à une window function ou une sous-requête.
+--
+-- ## Output attendu
+--
+-- region_name    | first_name | last_name | party_name        | total_votes
+-- ---------------+------------+-----------+-------------------+------------
+-- Île-de-France  | Marie      | Dupont    | Parti Progressiste| 12450
+-- ...            | ...        | ...       | ...               | ...
+--
+-- (10 lignes — une par région, trié par region_name ASC)
+--
+-- ✏️ Écris ta requête ci-dessous :

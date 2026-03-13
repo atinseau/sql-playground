@@ -1,0 +1,25 @@
+-- ============================================
+-- 🎯 Exercice : Utilisateurs avec le plus d'amis
+-- 📊 Scénario : social-network
+-- 🔥 Difficulté : ⭐⭐ (2/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve les 10 utilisateurs ayant le plus d'amis (amitiés acceptées).
+-- Une amitié acceptée (status = 'accepted') compte pour les DEUX
+-- utilisateurs : celui qui a envoyé la demande ET celui qui l'a reçue.
+--
+-- Affiche le username, la ville et le nombre d'amis.
+-- Trie par nombre d'amis décroissant.
+--
+-- ## Output attendu
+--
+-- username   | city       | friend_count
+-- -----------+------------+-------------
+-- john_doe42 | Paris      | 12
+-- ...        | ...        | ...
+--
+-- (10 lignes, trié par friend_count DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

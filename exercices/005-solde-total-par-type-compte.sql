@@ -1,0 +1,24 @@
+-- ============================================
+-- 🎯 Exercice : Solde total par type de compte
+-- 📊 Scénario : banking
+-- 🔥 Difficulté : ⭐ (1/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Pour chaque type de compte (checking, savings, business),
+-- calcule le nombre de comptes et le solde total.
+-- Arrondis le solde total à 2 décimales.
+-- Trie par solde total décroissant.
+--
+-- ## Output attendu
+--
+-- account_type | nb_accounts | total_balance
+-- -------------+-------------+--------------
+-- savings      | 25          | 125000.50
+-- checking     | 20          | 98000.75
+-- business     | 15          | 87000.00
+--
+-- (3 lignes — une par type de compte, trié par total_balance DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

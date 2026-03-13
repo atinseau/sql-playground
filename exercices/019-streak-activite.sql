@@ -1,0 +1,38 @@
+-- ============================================
+-- 🎯 Exercice : Streak de jours consécutifs d'activité
+-- 📊 Scénario : fitness-tracker
+-- 🔥 Difficulté : ⭐⭐⭐⭐⭐ (5/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Pour chaque utilisateur, trouve la plus longue série (streak) de
+-- jours consécutifs où il a enregistré au moins un workout.
+-- Affiche le username, la date de début du streak, la date de fin,
+-- et la durée en jours. Ne montre que les utilisateurs ayant un
+-- streak d'au moins 3 jours. Trie par durée décroissante.
+--
+-- ## Aide
+--
+-- 💡 C'est un problème classique de "gaps and islands".
+--    Étapes :
+--    1. Extrais les dates distinctes de workout par utilisateur
+--    2. Numérote ces dates avec ROW_NUMBER()
+--    3. Soustrais le numéro de la date : date - ROW_NUMBER donne
+--       un "groupe" constant pour les jours consécutifs
+--    4. GROUP BY ce groupe pour obtenir début, fin, et longueur
+--       de chaque streak
+--    5. Ne garde que le streak le plus long par utilisateur
+--
+-- ## Output attendu
+--
+-- username     | streak_start | streak_end  | streak_days
+-- -------------+--------------+-------------+------------
+-- fit_sarah    | 2024-08-01   | 2024-08-12  | 12
+-- gym_master   | 2024-09-15   | 2024-09-23  | 9
+-- ...          | ...          | ...         | ...
+--
+-- (nombre variable — utilisateurs avec streak >= 3 jours,
+--  trié par streak_days DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

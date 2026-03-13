@@ -1,0 +1,24 @@
+-- ============================================
+-- 🎯 Exercice : Clients avec plus de 2 sinistres
+-- 📊 Scénario : insurance
+-- 🔥 Difficulté : ⭐⭐ (2/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve les clients ayant déclaré plus de 2 sinistres (claims)
+-- sur l'ensemble de leurs polices. Affiche le prénom, le nom,
+-- l'email du client, le nombre total de sinistres et le montant
+-- total estimé (somme des estimated_amount). Arrondis le montant
+-- à 2 décimales. Trie par nombre de sinistres décroissant.
+--
+-- ## Output attendu
+--
+-- first_name | last_name | email              | nb_claims | total_estimated
+-- -----------+-----------+--------------------+-----------+----------------
+-- Pierre     | Martin    | pierre@mail.com    | 5         | 48500.00
+-- ...        | ...       | ...                | ...       | ...
+--
+-- (nombre variable — clients avec > 2 sinistres, trié par nb_claims DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

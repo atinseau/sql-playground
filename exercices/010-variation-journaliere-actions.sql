@@ -1,0 +1,26 @@
+-- ============================================
+-- 🎯 Exercice : Variation journalière moyenne par action
+-- 📊 Scénario : stock-market
+-- 🔥 Difficulté : ⭐⭐⭐ (3/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Pour chaque action (stock), calcule la variation journalière
+-- moyenne en pourcentage : ((close_price - open_price) / open_price) * 100.
+--
+-- Affiche le symbole boursier, le nom de l'entreprise, le secteur,
+-- et la variation moyenne arrondie à 2 décimales.
+-- Trie par variation moyenne décroissante.
+--
+-- ## Output attendu
+--
+-- symbol | company_name   | sector     | avg_daily_change_pct
+-- -------+----------------+------------+---------------------
+-- TSLA   | Tesla Inc.     | Technology | 1.25
+-- AAPL   | Apple Inc.     | Technology | 0.87
+-- ...    | ...            | ...        | ...
+--
+-- (20 lignes — une par action, trié par avg_daily_change_pct DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

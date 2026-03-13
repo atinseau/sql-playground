@@ -1,0 +1,29 @@
+-- ============================================
+-- 🎯 Exercice : Prix moyen au m² par ville
+-- 📊 Scénario : real-estate
+-- 🔥 Difficulté : ⭐⭐ (2/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Calcule le prix moyen au mètre carré pour chaque ville,
+-- en ne prenant en compte que les propriétés vendues
+-- (status = 'sold'). Utilise le prix de vente depuis la table
+-- contracts (sale_price), pas le prix catalogue.
+--
+-- Affiche la ville, le nombre de ventes, le prix moyen au m²
+-- arrondi à 2 décimales, et le prix de vente moyen arrondi
+-- à 2 décimales. Trie par prix moyen au m² décroissant.
+--
+-- ## Output attendu
+--
+-- city       | nb_sales | avg_price_per_sqm | avg_sale_price
+-- -----------+----------+-------------------+---------------
+-- Paris      | 8        | 9500.50           | 425000.00
+-- Lyon       | 5        | 4200.75           | 310000.00
+-- ...        | ...      | ...               | ...
+--
+-- (nombre variable — villes ayant au moins une vente,
+--  trié par avg_price_per_sqm DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

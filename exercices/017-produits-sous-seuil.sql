@@ -1,0 +1,25 @@
+-- ============================================
+-- 🎯 Exercice : Produits sous le seuil de stock
+-- 📊 Scénario : warehouse
+-- 🔥 Difficulté : ⭐ (1/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve tous les produits dont le stock total (somme des quantités
+-- dans la table inventory, toutes localisations confondues) est
+-- inférieur ou égal à 10 unités. Affiche le SKU, le nom du produit,
+-- la catégorie et le stock total. Trie par stock croissant.
+--
+-- ## Output attendu
+--
+-- sku         | name              | category    | total_stock
+-- ------------+-------------------+-------------+------------
+-- SKU-0042    | Widget Pro        | Electronics | 2
+-- SKU-0017    | Gadget Mini       | Accessories | 5
+-- ...         | ...               | ...         | ...
+--
+-- (nombre variable — produits avec stock total <= 10,
+--  trié par total_stock ASC)
+--
+-- ✏️ Écris ta requête ci-dessous :

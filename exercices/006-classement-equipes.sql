@@ -1,0 +1,35 @@
+-- ============================================
+-- 🎯 Exercice : Classement des équipes
+-- 📊 Scénario : sports-league
+-- 🔥 Difficulté : ⭐⭐⭐ (3/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Construis le classement de la ligue en comptant, pour chaque
+-- équipe, le nombre de victoires, de nuls et de défaites sur
+-- l'ensemble des matchs terminés (status = 'completed').
+-- Une victoire rapporte 3 points, un nul 1 point, une défaite 0.
+--
+-- Affiche le nom de l'équipe, le nombre de matchs joués (played),
+-- les victoires (wins), nuls (draws), défaites (losses) et le
+-- total de points. Trie par points décroissants, puis par victoires
+-- décroissantes.
+--
+-- ## Aide
+--
+-- 💡 Une équipe peut jouer à domicile (home_team_id) ou à
+--    l'extérieur (away_team_id). Il faut compter les deux cas.
+--    Pense à UNION ALL ou à des CASE WHEN imbriqués.
+--    Un nul = home_score = away_score.
+--
+-- ## Output attendu
+--
+-- name           | played | wins | draws | losses | points
+-- ---------------+--------+------+-------+--------+-------
+-- FC Barcelona   | 15     | 10   | 3     | 2      | 33
+-- ...            | ...    | ...  | ...   | ...    | ...
+--
+-- (16 lignes — une par équipe, trié par points DESC, wins DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

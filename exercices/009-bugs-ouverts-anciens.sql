@@ -1,0 +1,24 @@
+-- ============================================
+-- 🎯 Exercice : Bugs ouverts depuis plus de 30 jours
+-- 📊 Scénario : bug-tracker
+-- 🔥 Difficulté : ⭐⭐ (2/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve tous les tickets de type 'bug' qui sont toujours ouverts
+-- (status = 'open') et qui ont été créés il y a plus de 30 jours.
+-- Affiche le titre du ticket, le nom du projet, la priorité,
+-- la date de création, et le nombre de jours depuis la création.
+-- Trie par ancienneté décroissante (les plus vieux d'abord).
+--
+-- ## Output attendu
+--
+-- title               | project_name | priority | created_at          | age_days
+-- --------------------+--------------+----------+---------------------+---------
+-- Login page crashes  | WebApp       | critical | 2024-11-15 10:30:00 | 67
+-- ...                 | ...          | ...      | ...                 | ...
+--
+-- (nombre variable — bugs ouverts > 30 jours, triés par age_days DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

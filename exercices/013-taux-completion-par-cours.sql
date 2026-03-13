@@ -1,0 +1,27 @@
+-- ============================================
+-- 🎯 Exercice : Taux de complétion par cours
+-- 📊 Scénario : online-courses
+-- 🔥 Difficulté : ⭐⭐⭐ (3/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Pour chaque cours publié, calcule le taux de complétion :
+-- le pourcentage d'étudiants inscrits qui ont terminé le cours
+-- (completed_at IS NOT NULL dans enrollments).
+--
+-- Affiche le titre du cours, la catégorie, le nombre total d'inscrits,
+-- le nombre d'étudiants ayant terminé, et le taux de complétion
+-- arrondi à 1 décimale. Trie par taux de complétion décroissant.
+--
+-- ## Output attendu
+--
+-- title                  | category    | enrolled | completed | completion_rate
+-- -----------------------+-------------+----------+-----------+----------------
+-- Intro to Python        | Programming | 45       | 32        | 71.1
+-- ...                    | ...         | ...      | ...       | ...
+--
+-- (nombre de lignes = cours publiés avec au moins 1 inscription,
+--  trié par completion_rate DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :

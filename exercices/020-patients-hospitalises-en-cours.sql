@@ -1,0 +1,25 @@
+-- ============================================
+-- 🎯 Exercice : Patients actuellement hospitalisés
+-- 📊 Scénario : hospital-management
+-- 🔥 Difficulté : ⭐ (1/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Trouve tous les patients actuellement hospitalisés
+-- (status = 'admitted' dans la table admissions).
+-- Affiche le prénom et nom du patient, le nom du service,
+-- le diagnostic, et la date d'admission.
+-- Trie par date d'admission croissante (les plus anciens d'abord).
+--
+-- ## Output attendu
+--
+-- first_name | last_name | department   | diagnosis       | admission_date
+-- -----------+-----------+--------------+-----------------+---------------
+-- Jean       | Dupont    | Cardiologie  | Insuffisance... | 2024-11-20
+-- ...        | ...       | ...          | ...             | ...
+--
+-- (nombre variable — patients avec admission.status = 'admitted',
+--  triés par admission_date ASC)
+--
+-- ✏️ Écris ta requête ci-dessous :

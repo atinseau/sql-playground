@@ -1,0 +1,26 @@
+-- ============================================
+-- 🎯 Exercice : Offres par entreprise avec salaire moyen
+-- 📊 Scénario : job-board
+-- 🔥 Difficulté : ⭐⭐⭐ (3/5)
+-- ============================================
+--
+-- ## Énoncé
+--
+-- Pour chaque entreprise, calcule le nombre d'offres d'emploi
+-- publiées, le salaire minimum moyen et le salaire maximum moyen
+-- (arrondis à 0 décimales). N'inclus que les entreprises ayant
+-- publié au moins 3 offres. Trie par salaire maximum moyen
+-- décroissant.
+--
+-- ## Output attendu
+--
+-- company_name       | nb_jobs | avg_salary_min | avg_salary_max
+-- -------------------+---------+----------------+---------------
+-- Google             | 8       | 85000          | 145000
+-- Microsoft          | 6       | 78000          | 132000
+-- ...                | ...     | ...            | ...
+--
+-- (nombre variable — entreprises avec >= 3 offres,
+--  trié par avg_salary_max DESC)
+--
+-- ✏️ Écris ta requête ci-dessous :
